@@ -1,0 +1,65 @@
+<section class="login-layout">
+  <div class="login-intro">
+    <div class="brand-mark" aria-hidden="true">V</div>
+    <p class="eyebrow">VISIT TRACKER</p>
+    <h1>Welcome back.</h1>
+    <p class="intro-copy">
+      A clear view of your workspace, with every visit securely accounted for.
+    </p>
+    <div class="intro-note">
+      <span class="note-icon" aria-hidden="true">↗</span>
+      <span>Simple access. Meaningful insights.</span>
+    </div>
+  </div>
+
+  <div class="login-panel">
+    <div class="panel-heading">
+      <p class="eyebrow">YOUR ACCOUNT</p>
+      <h2>Sign in</h2>
+      <p>Enter your credentials to continue to your dashboard.</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+      <div class="form-field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          autocomplete="username"
+          placeholder="user1@localhost"
+          [attr.aria-invalid]="loginForm.controls.username.invalid && loginForm.controls.username.touched"
+        />
+        @if (loginForm.controls.username.touched && loginForm.controls.username.hasError('required')) {
+          <span class="field-error">Enter your username.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+          placeholder="Enter your password"
+          [attr.aria-invalid]="loginForm.controls.password.invalid && loginForm.controls.password.touched"
+        />
+        @if (loginForm.controls.password.touched && loginForm.controls.password.hasError('required')) {
+          <span class="field-error">Enter your password.</span>
+        }
+      </div>
+
+      @if (errorMessage) {
+        <p class="login-error" role="alert">{{ errorMessage }}</p>
+      }
+
+      <button class="button button-primary submit-button" type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Signing in…' : 'Sign in' }}
+        <span aria-hidden="true">→</span>
+      </button>
+    </form>
+
+    <p class="secure-note"><span aria-hidden="true">●</span> Your session is saved on this device.</p>
+  </div>
+</section>

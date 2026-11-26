@@ -1,0 +1,270 @@
+:host {
+  display: block;
+}
+
+.dashboard {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 46px 32px 72px;
+}
+
+.welcome-banner {
+  position: relative;
+  min-height: 235px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 40px 48px;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #173f38 0%, #21665a 60%, #338575 100%);
+  color: #fff;
+}
+
+.welcome-banner .eyebrow {
+  color: #a7d6c9;
+}
+
+.welcome-banner h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 680px;
+  font-size: clamp(27px, 4vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.welcome-banner h1 span {
+  color: #b7e6d9;
+}
+
+.welcome-copy {
+  position: relative;
+  z-index: 1;
+  margin: 13px 0 0;
+  color: #d4e9e3;
+  font-size: 14px;
+}
+
+.welcome-copy strong {
+  color: #fff;
+  text-transform: capitalize;
+}
+
+.welcome-art {
+  position: relative;
+  flex: 0 0 190px;
+  width: 190px;
+  height: 190px;
+  margin-right: 28px;
+}
+
+.art-orbit {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgb(224 251 244 / 20%);
+  border-radius: 50%;
+}
+
+.orbit-two {
+  inset: 0;
+  border-style: dashed;
+  transform: rotate(28deg) scaleX(0.65);
+}
+
+.art-center {
+  position: absolute;
+  inset: 55px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(224 251 244 / 35%);
+  border-radius: 27px;
+  background: rgb(255 255 255 / 10%);
+  color: #d3f1e8;
+  font-size: 45px;
+  font-weight: 750;
+  transform: rotate(-8deg);
+}
+
+.art-spark {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  color: #b9e8d9;
+  font-size: 24px;
+}
+
+.section-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin: 42px 0 18px;
+}
+
+.section-title .eyebrow {
+  margin-bottom: 7px;
+}
+
+.section-title h2 {
+  margin: 0;
+  color: #203b35;
+  font-size: 24px;
+  letter-spacing: -0.035em;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #dbeae4;
+  border-radius: 999px;
+  background: #f5faf7;
+  color: #497265;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-pill span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #48a27e;
+  box-shadow: 0 0 0 3px #dcefe6;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.overview-card {
+  min-height: 195px;
+  padding: 22px;
+  border: 1px solid #e5ece8;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(25 63 53 / 3%);
+}
+
+.card-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.identity-icon {
+  background: #e8f0fc;
+  color: #4d70ab;
+}
+
+.role-icon {
+  background: #f1eafb;
+  color: #8464aa;
+}
+
+.visits-icon {
+  background: #e4f3ec;
+  color: #34816a;
+}
+
+.card-label {
+  margin: 18px 0 6px;
+  color: #82908b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.overview-card h3 {
+  margin: 0;
+  color: #27433c;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+
+.overview-card .role-value {
+  text-transform: capitalize;
+}
+
+.card-caption {
+  margin: 7px 0 0;
+  color: #84918d;
+  font-size: 12px;
+}
+
+.dashboard-footer {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #f0f7f4;
+  color: #57756b;
+  font-size: 13px;
+}
+
+.dashboard-footer p {
+  margin: 0;
+}
+
+.footer-check {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d7eee3;
+  color: #2a7b5d;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .dashboard {
+    padding: 28px 18px 52px;
+  }
+
+  .welcome-banner {
+    min-height: 210px;
+    padding: 30px 24px;
+  }
+
+  .welcome-art {
+    position: absolute;
+    right: -48px;
+    opacity: 0.42;
+  }
+
+  .welcome-banner > div:first-child {
+    max-width: 82%;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .overview-card {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    align-items: start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .welcome-banner > div:first-child {
+    max-width: 100%;
+  }
+}

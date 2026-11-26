@@ -1,0 +1,62 @@
+@if (user; as currentUser) {
+  <section class="dashboard">
+    <div class="welcome-banner">
+      <div>
+        <p class="eyebrow">YOUR WORKSPACE</p>
+        <h1>Welcome back, <span>{{ currentUser.username }}</span></h1>
+        <p class="welcome-copy">
+          You’re signed in as a <strong>{{ currentUser.role }}</strong>. Here’s your account overview.
+        </p>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <span class="art-orbit orbit-one"></span>
+        <span class="art-orbit orbit-two"></span>
+        <span class="art-spark">✦</span>
+        <span class="art-center">V</span>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <div>
+        <p class="eyebrow">OVERVIEW</p>
+        <h2>Your dashboard</h2>
+      </div>
+      <span class="status-pill"><span></span> Active session</span>
+    </div>
+
+    <div class="overview-grid">
+      <article class="overview-card identity-card">
+        <div class="card-icon identity-icon" aria-hidden="true">◎</div>
+        <p class="card-label">Account</p>
+        <h3>{{ currentUser.username }}</h3>
+        <p class="card-caption">Your signed-in username</p>
+      </article>
+
+      <article class="overview-card role-card">
+        <div class="card-icon role-icon" aria-hidden="true">◇</div>
+        <p class="card-label">Access level</p>
+        <h3 class="role-value">{{ currentUser.role }}</h3>
+        <p class="card-caption">
+          {{ currentUser.role === 'admin' ? 'Administrator access' : 'Member access' }}
+        </p>
+      </article>
+
+      <article class="overview-card visits-card">
+        <div class="card-icon visits-icon" aria-hidden="true">↗</div>
+        <p class="card-label">Home visits</p>
+        @if (currentUser.role === 'member') {
+          <h3>{{ visitCount }}</h3>
+          <p class="card-caption">Visits recorded for this account</p>
+        } @else {
+          <h3>Admin</h3>
+          <p class="card-caption">Member visit history is available in Summary</p>
+        }
+      </article>
+    </div>
+
+    <div class="dashboard-footer">
+      <span class="footer-check" aria-hidden="true">✓</span>
+      <p>Your dashboard is ready. Visit records are saved automatically for member accounts.</p>
+    </div>
+  </section>
+}

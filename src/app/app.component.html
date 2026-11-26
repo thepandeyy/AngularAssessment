@@ -1,0 +1,30 @@
+<div class="app-shell">
+  @if (auth.currentUser(); as user) {
+    <header class="topbar">
+      <a class="brand" routerLink="/home" aria-label="Visit Tracker home">
+        <span class="brand-symbol">V</span>
+        <span>visit<span class="brand-light">tracker</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        @if (user.role === 'admin') {
+          <a routerLink="/summary" routerLinkActive="active">Summary</a>
+        }
+      </nav>
+
+      <div class="account-menu">
+        <div class="account-copy">
+          <span class="account-username">{{ user.username }}</span>
+          <span class="account-role">{{ user.role }}</span>
+        </div>
+        <span class="account-avatar" aria-hidden="true">{{ user.username.charAt(0).toUpperCase() }}</span>
+        <button class="button button-quiet" type="button" (click)="logout()">Sign out</button>
+      </div>
+    </header>
+  }
+
+  <main>
+    <router-outlet />
+  </main>
+</div>

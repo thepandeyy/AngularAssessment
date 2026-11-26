@@ -1,0 +1,66 @@
+<section class="summary-page">
+  <div class="summary-heading">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Visit summary</h1>
+      <p class="heading-copy">Review home page activity across all member accounts.</p>
+    </div>
+    <div class="total-card">
+      <span class="total-icon" aria-hidden="true">↗</span>
+      <div>
+        <span class="total-label">Total member visits</span>
+        <strong>{{ totalVisits }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <div class="card-heading">
+      <div>
+        <h2>Member activity</h2>
+        <p>Every visit is recorded with its date and time.</p>
+      </div>
+      <span class="member-count">{{ summaries.length }} members</span>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Username</th>
+            <th scope="col">Total visits</th>
+            <th scope="col">Visit history</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (summary of summaries; track summary.username) {
+            <tr>
+              <th scope="row">
+                <div class="user-cell">
+                  <span class="user-avatar" aria-hidden="true">{{ summary.username.charAt(0).toUpperCase() }}</span>
+                  <span>{{ summary.username }}</span>
+                </div>
+              </th>
+              <td><span class="visit-count">{{ summary.visits.length }}</span></td>
+              <td>
+                @if (summary.visits.length > 0) {
+                  <ul class="visit-list">
+                    @for (visit of summary.visits; track $index) {
+                      <li>
+                        <span class="visit-dot" aria-hidden="true"></span>
+                        <time [attr.datetime]="visit.visitedAt">{{ visit.visitedAt | date: 'medium' }}</time>
+                      </li>
+                    }
+                  </ul>
+                } @else {
+                  <span class="empty-history">No visits recorded yet</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="privacy-note"><span aria-hidden="true">i</span> Visit records are stored in this browser’s LocalStorage.</p>
+  </div>
+</section>
